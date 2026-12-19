@@ -9,17 +9,15 @@
     (fx+ (chain (fx/ (fx+ (fx* n 3) 1) 2)) 2)))
 
 (define chain
-  (let ((cache (make-vector (fx+ l 1))))
+  (let ((cache (make-vector (fx+ l 1) #f)))
     (vector-set! cache 1 1)
     (lambda (n)
       (if (fx> n l)
         (next n)
-        (let ((acc (vector-ref cache n)))
-          (if (fixnum? acc)
-            acc
-            (let ((acc (next n)))
-              (vector-set! cache n acc)
-              acc)))))))
+        (or (vector-ref cache n)
+          (let ((acc (next n)))
+            (vector-set! cache n acc)
+            acc))))))
 
 (define (solve l)
   (let loop ((i 1) (res 0) (acc 0))
