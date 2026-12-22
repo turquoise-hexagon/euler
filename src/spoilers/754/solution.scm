@@ -15,7 +15,7 @@
     (lambda (n)
       (vector-ref acc n))))
 
-(define (modular-expt b e m)
+(define (_modular-expt b e m)
   (let loop ((b b) (e e) (acc 1))
     (if (fx= e 0)
       acc
@@ -32,7 +32,7 @@
           (do ((j i (fx+ j i))) ((fx> j l))
             (vector-set! mem j (fx+ (vector-ref mem j) (fx* v (fx/ (fx- l j) i))))))))
     (do ((i 1 (fx+ i 1))
-         (acc 1 (fxmod (fx* acc (modular-expt i (vector-ref mem i) m)) m)))
+         (acc 1 (fxmod (fx* acc (_modular-expt i (vector-ref mem i) m)) m)))
       ((fx> i l) acc))))
 
 (let ((_ (solve #e1e8 1000000007)))
